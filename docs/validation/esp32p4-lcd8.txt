@@ -1,0 +1,26 @@
+dmflash on the Waveshare ESP32-P4 8" HMI board (ESP32-P4-WIFI6-Touch-LCD-8: ESP32-P4 rev 3.2, 32 MB flash GigaDevice c8/4019, 32 MB PSRAM), 2027-01-01
+Firmware: dmod-boot feat/esp32p4-wifi (src/mcu/esp32p4/flash.c: the ROM's driver, the L2 cache suspended, the work in the internal RAM), dmflash and dmflash_port built with -DDMOD_CPU_FAMILY=esp32p4, configs/board/esp32p4-lcd8/flash.ini
+Node: /dev/dmflashx/ext, region = 0x900000, 0x700000 (7 MB, 1792 sectors of 4 kB), mode=rw; the last sector of the node is the last one of the first 16 MB (0xFFF000)
+Command: flashtest /dev/dmflashx/ext   (the console is UART0; the [ERROR] lines are the refusals the test provokes). The region also holds a littlefs (mklittlefs, then mounted at /ext with the vault of dmsecrets): it mounts again after the test.
+
+block info: ret=0 logical=512 erase=4096 blocks=14336 flags=0x4
+[PASS] block geometry, erase supported, not read only
+flash info: ret=0 address=0x40900000 size=0x700000 sectors=1792 unit=4
+[PASS] flash description
+[PASS] the last sector of the region
+[PASS] save the last sector
+[PASS] erase the sector (block ioctl)
+[PASS] erased sector reads 0xFF
+[PASS] unaligned erase is refused
+[PASS] write 300 bytes at an unaligned offset
+[PASS] read back: pattern in place, the rest still 0xFF
+[ERROR] Failed to write to file
+[PASS] write over data that is not erased is refused
+[PASS] erase again
+[PASS] write 4 kB
+[PASS] read back through the node
+[PASS] the same bytes at the address of the flash
+[ERROR] Failed to read from file
+[PASS] a read past the end of the region is refused
+[PASS] the saved sector content restored
+flashtest: 0 failed step(s)
